@@ -527,7 +527,7 @@ main.palaceDown :is(#buildingUpgrades,#palaceCommands,#armyCommands,#marketPanel
   #story.victorious .raidVictory,.raidVictory::before {animation:none}
 }
 
-#campaignButton,:is(#rankButton,#raidLogButton),#exitReplay {
+#campaignButton,:is(#rankButton,#raidLogButton,#allianceButton),#exitReplay {
   position:absolute;right:calc(2% + 45px);top:140px;height:36px;
   background:#14281ff5;color:#ffe1a0;border-color:#cfaf70;
   box-shadow:0 4px 16px #0005;font-size:14px;padding:6px 10px;z-index:5;
@@ -629,7 +629,7 @@ main.raidReplay:has(#exitReplay:not([hidden])) > #exitReplay:not([hidden]) {top:
 #xpBar::-webkit-progress-value {background:linear-gradient(90deg,#c88731,#ffe198)}
 #xpBar::-moz-progress-bar {background:linear-gradient(90deg,#c88731,#ffe198)}
 #story.tutorial .mission {top:96px}
-#settingsButton,#campaignButton,:is(#rankButton,#raidLogButton) {
+#settingsButton,#campaignButton,:is(#rankButton,#raidLogButton,#allianceButton) {
   top:96px;width:39px;height:37px;padding:0;color:#ffe1a0;font-size:23px;
 }
 main:not(.scouting,.raidReplay,.briefing):has(#findIdle:not([hidden])) {--idle-slot:47px}
@@ -642,19 +642,19 @@ main:not(.scouting,.raidReplay,.briefing):has(#findIdle:not([hidden])) {--idle-s
 #findIdle:disabled {opacity:.6;cursor:default}
 #findIdle:enabled:hover {background:#354e39}
 main:is(.scouting,.raidReplay,.briefing) #findIdle {display:none}
-:is(#rankButton,#raidLogButton) svg {vertical-align:middle}
-main:is(.scouting,.raiding,.raidReplay) :is(#rankButton,#raidLogButton) {display:none}
-:is(#rankBoard,#raidHistory) {
+:is(#rankButton,#raidLogButton,#allianceButton) svg {vertical-align:middle}
+main:is(.scouting,.raiding,.raidReplay) :is(#rankButton,#raidLogButton,#allianceButton) {display:none}
+:is(#rankBoard,#raidHistory,#allianceBoard) {
   width:min(530px,95vw);height:min(660px,90dvh);padding:20px;
   color:#fff0cd;background:radial-gradient(ellipse at top,#294838,#10241d 70%);
   border:1px solid #d2ab64;border-radius:12px;text-align:center;
   box-shadow:inset 0 0 0 5px #0a191480,0 18px 70px #0009;
 }
-:is(#rankBoard,#raidHistory)[open] {display:flex;flex-direction:column;gap:10px}
-:is(#rankBoard,#raidHistory)::backdrop {background:#06120ec2;backdrop-filter:blur(3px)}
-:is(#rankBoard,#raidHistory) form {position:absolute;right:12px;top:12px}
-:is(#rankBoard,#raidHistory) button {padding:6px 10px;font-size:14px}
-:is(#rankBoard,#raidHistory) button:disabled {opacity:.45;cursor:default}
+:is(#rankBoard,#raidHistory,#allianceBoard)[open] {display:flex;flex-direction:column;gap:10px}
+:is(#rankBoard,#raidHistory,#allianceBoard)::backdrop {background:#06120ec2;backdrop-filter:blur(3px)}
+:is(#rankBoard,#raidHistory,#allianceBoard) form {position:absolute;right:12px;top:12px}
+:is(#rankBoard,#raidHistory,#allianceBoard) button {padding:6px 10px;font-size:14px}
+:is(#rankBoard,#raidHistory,#allianceBoard) button:disabled {opacity:.45;cursor:default}
 #rankTitle,#raidTitle {margin:0;font:bold clamp(22px,5vw,30px) Georgia,serif}
 #rankSummary {font:14px Arial;color:#efce89}
 #rankRows {flex:1;min-height:0;overflow:auto;scrollbar-color:#bc9a5e #12261f;border-block:1px solid #977848}
@@ -668,10 +668,10 @@ main:is(.scouting,.raiding,.raidReplay) :is(#rankButton,#raidLogButton) {display
 #rankRows .rank1 {color:#ffd165}
 #rankRows .rank2 {color:#dae4eb}
 #rankRows .rank3 {color:#e9a579}
-:is(#rankBoard,#raidHistory) footer {display:flex;justify-content:space-between}
+:is(#rankBoard,#raidHistory,#allianceBoard) footer {display:flex;justify-content:space-between}
 #rankMine {background:#edcb81;color:#17261d}
 @media(max-width:470px){
-  :is(#rankBoard,#raidHistory) {padding:14px 9px}
+  :is(#rankBoard,#raidHistory,#allianceBoard) {padding:14px 9px}
   #rankRows li {grid-template-columns:36px 40px 1fr auto;gap:6px;font-size:13px}
   #rankRows .royalPortrait {width:38px;height:38px}
   #rankRows .playerDetails {font-size:15px}
@@ -694,7 +694,7 @@ main:is(.scouting,.raiding,.raidReplay) :is(#rankButton,#raidLogButton) {display
     25% {transform:scale(1.16);box-shadow:0 0 10px #ffc451}
   }
 }
-:is(#settingsButton,#campaignButton,#rankButton,#raidLogButton,#findIdle):is(:hover,:focus-visible)::after {
+:is(#settingsButton,#campaignButton,#rankButton,#raidLogButton,#allianceButton,#findIdle):is(:hover,:focus-visible)::after {
   content:attr(aria-label);position:absolute;right:0;top:calc(100% + 6px);
   padding:6px 10px;background:#10251e;border:1px solid #cfaf70;border-radius:5px;
   font:bold 14px Georgia,serif;pointer-events:none;box-shadow:0 3px 8px #0006;
@@ -1047,4 +1047,78 @@ body:has(#speech:not([hidden])) #developerStats{display:none}
 #fieldStats:has(.fieldPortrait) .unitMetrics {grid-template-columns:1fr}
 @media(max-width:420px){
   #fieldStats .fieldPortrait {width:55px;height:60px}
+}
+#allianceButton {right:calc(2% + 188px + var(--idle-slot,0px))}
+#allianceBoard {
+  width:min(850px,96vw);height:min(638px,92dvh);padding:18px 24px;
+  border:3px double #d7af62;box-shadow:inset 0 0 0 5px #0c201b,0 20px 65px #000b;
+  background:radial-gradient(ellipse at top,#2b4937,#0c201a 85%);
+}
+#allianceTitle {margin:4px 0 0;font:bold clamp(24px,4vw,40px)/1.1 Georgia;overflow-wrap:anywhere}
+#allianceBoard small {color:#efc477;letter-spacing:2px;font:bold 11px Georgia}
+#allianceBoard nav,#allianceTools,#allianceBoard footer,.allianceRow {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#allianceBoard nav button {flex:1}
+#allianceBoard button[aria-pressed=true],#allianceBoard .primary {background:linear-gradient(#ffe5a3,#dea44a);color:#12241d}
+#allianceTools:empty {display:none}
+#allianceTools input {flex:1;min-width:100px;background:#0a1b15;color:#ffeac4;border:1px solid #a9874d;border-radius:5px;padding:9px;font:15px Arial}
+#allianceRows {flex:1;min-height:0;overflow:auto;border-block:1px solid #987e46;scrollbar-color:#bc9a5e #12261f}
+.allianceRow {padding:12px 5px;text-align:left;border-bottom:1px solid #dbb56633}
+.allianceRow div {flex:1;min-width:110px;overflow-wrap:anywhere}
+.allianceRow bdi {font:bold 17px Georgia}
+.allianceRow span,#allianceBoard footer span {display:block;font:13px/1.5 Arial;color:#d5daba}
+#allianceBoard footer span {text-align:left;flex:1}
+.allianceRow .royalPortrait {position:static;width:42px;height:42px;padding:3px}
+#allianceRows p {margin:24px auto;max-width:34ch;line-height:1.6;color:#e6d9ba}
+#allianceBoard .danger {color:#ffae97;border-color:#ba705b}
+#allianceBoard header {
+  margin:-12px -18px 0;min-height:clamp(92px,18dvh,135px);display:grid;align-content:center;
+  padding:12px 52px;text-shadow:0 2px 6px #000,0 0 18px #020c08;
+  background:linear-gradient(90deg,#081a1226,#061912bf 42%,#061912b3 58%,#081a1226),linear-gradient(transparent 40%,#092017df),url("lanka-dawn.png") center 39%/cover;
+  border-bottom:1px solid #cba45d;
+}
+#allianceBoard header small {color:#ffda87}
+#allianceBoard header small:before,#allianceBoard header small:after {content:"◆";margin:0 12px;font-size:9px}
+#allianceBoard form {z-index:1}
+#allianceBoard button {display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#allianceBoard svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#allianceBoard nav button {min-height:40px;font-size:16px}
+#allianceRows[data-tab=Home]{display:flex;flex-direction:column;gap:13px;padding:10px 0}
+#allianceRows .leader {border:1px solid #937746;border-radius:6px;padding:10px 18px;gap:16px;background:linear-gradient(100deg,#284936,#10251e 76%,#5b4b273d)}
+#allianceRows .leader .royalPortrait {width:56px;height:56px}
+#allianceRows .leader bdi {font-size:21px}
+#allianceRows .leader svg {color:#edc575;width:32px;height:32px}
+.allianceCards {flex:1;display:flex;gap:12px;min-height:192px}
+#allianceBoard .allianceCards button {
+  flex:1;min-width:0;position:relative;isolation:isolate;overflow:hidden;align-items:flex-start;flex-direction:column;
+  background:radial-gradient(ellipse at right top,#93642b,#193b2d 65%,#0a2019);
+  border:1px solid #c49650;box-shadow:inset 0 0 0 4px #08170f99,inset 0 0 0 5px #dcb66c59;
+  padding:16px;gap:4px;color:#ffedc3;text-shadow:0 2px 5px #000;transition:filter .18s;
+}
+#allianceBoard .allianceCards button:hover {filter:brightness(1.24);border-color:#ffe7a6}
+.allianceCards button:before {content:"";position:absolute;inset:6px;z-index:-1;
+  background:linear-gradient(90deg,#0a1e18 0%,#0a1e1880 45%,transparent 85%),linear-gradient(transparent 45%,#0a1e18 99%),var(--art) right -30px top 10px/auto 118% no-repeat}
+.allianceCards [data-section=Roster]{--art:url("Story/Chapter/Prologue_TheArrival/Chief_Upper_Dialogue_1.png")}
+.allianceCards [data-section=Raids]{--art:url("Story/Chapter/Prologue_TheArrival/General_Sumitta_Dialogue_1.png")}
+.allianceCards [data-section=Requests]{--art:url("Story/Chapter/Prologue_TheArrival/Minister_Tissa_Dialogue_1.png")}
+#allianceBoard .allianceCards svg {width:27px;height:27px;color:#ffda85;margin-bottom:auto}
+.allianceCards strong {font: bold 19px Georgia}
+.allianceCards b {font:bold 36px/1 Georgia;color:#ffdc92}
+.allianceCards span {font:13px Arial}
+.allianceCards em {color:#ffda85;font:bold 14px Georgia;margin-top:auto}
+#allianceBoard .danger {align-self:flex-end;font-size:13px;background:#3e211c}
+@media(max-width:680px),(max-height:570px){
+  #allianceBoard {padding:12px;gap:6px}
+  #allianceBoard header {margin:-6px -6px 0;min-height:64px;padding:6px 38px}
+  #allianceBoard header small {font-size:9px}
+  #allianceBoard nav button {padding:5px;font-size:13px;gap:4px}
+  #allianceBoard nav {gap:4px}
+  .allianceCards {flex-direction:column;flex:none;gap:6px}
+  #allianceBoard .allianceCards button {flex:none;min-height:84px;display:grid;grid-template-columns:32px auto 1fr;align-items:center;justify-items:start;padding:12px;column-gap:10px}
+  #allianceBoard .allianceCards svg {grid-row:span 2;margin:auto}
+  .allianceCards button:before {background-position:center,center,right 5px top;background-size:auto,auto,auto 160%}
+  .allianceCards b {font-size:24px}
+  .allianceCards em {display:none}
+  .allianceCards span {grid-column:2/4}
+  .allianceCards strong {font-size:16px}
+  #allianceBoard nav svg {display:none}
 }
