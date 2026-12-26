@@ -8,7 +8,7 @@ h1 { margin: 0 0 5px; font-size: 24px; letter-spacing: .05em; }
 p { margin: 0; font: 13px Arial, sans-serif; color: #ded8bc; }
 #build { position:absolute; bottom:16px; left:2%; max-width:96%; padding:10px; background:#14281ffa; border:1px solid #cfaf70; border-radius:12px; box-shadow:0 5px 20px #0006; }
 #build:not([hidden]) {display:flex;align-items:center;gap:14px}
-#portrait {width:110px;height:120px;border:1px solid #bc995d;border-radius:7px;background:radial-gradient(#888759,#263d32);cursor:default}
+#portrait,.fieldPortrait {width:110px;height:120px;border:1px solid #bc995d;border-radius:7px;background:radial-gradient(#888759,#263d32);cursor:default}
 .stats {min-width:164px;font:13px/1.7 Arial,sans-serif;color:#ded8bc}
 .stats strong {font:bold 20px Georgia;color:#ffe0a1}
 .unitHeading {display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -22,7 +22,7 @@ p { margin: 0; font: 13px Arial, sans-serif; color: #ded8bc; }
 .orders {min-width:0;border-left:1px solid #847951;padding:6px 0 6px 14px;text-align:center}
 @media(max-width:960px){
   #build:not([hidden]) {flex-wrap:wrap;gap:6px;max-width:min(96%,580px)}
-  #portrait {width:76px;height:84px}
+  #portrait,.fieldPortrait {width:76px;height:84px}
   .stats {flex:1;line-height:1.35}
   .orders {border:0;padding:0;width:100%}
 }
@@ -79,6 +79,9 @@ canvas.building { cursor:crosshair; }
 #stock .resource {display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:7px;min-width:94px;padding:3px 11px;font:12px Arial,sans-serif;color:#e2d8b7}
 #stock .resource + .resource {border-left:1px solid #bda36752}
 #stock svg {grid-row:1/3;width:34px;height:34px;filter:drop-shadow(0 2px 2px #0007)}
+#stock .productionRate.deficit {color:#ff9982}
+#stock .productionRate {color:#b7e593;font:bold 11px Arial;white-space:nowrap}
+#stock .resource span {white-space:nowrap}
 #stock strong {color:#fff1c5;font:bold 20px Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:1060px){
   #stock .resource {min-width:0;padding:3px 6px;column-gap:4px}
@@ -345,7 +348,7 @@ main.storyMode #graphicsPanel {top:56px;z-index:52;max-height:calc(100% - 64px);
 
 #story{position:absolute;inset:0;z-index:50;text-align:center;color:#fff2cd}
 #mist{cursor:default}
-#march{position:absolute;left:50%;transform:translateX(-50%);background:#12261ff2;border:1px solid #caa25f;border-radius:10px;box-shadow:0 8px 32px #0006;padding:12px 22px}
+#march{position:absolute;right:2%;background:#12261ff2;border:1px solid #caa25f;border-radius:10px;box-shadow:0 8px 32px #0006;padding:12px 22px}
 #story .mission {
   position:absolute;top:13px;left:16px;width:min(318px,calc(100% - 32px));
   padding:13px 16px 12px;text-align:left;pointer-events:none;
@@ -1021,7 +1024,7 @@ body:has(#speech:not([hidden])) #developerStats{display:none}
   #unitDetails:has(.stanceCommands) {flex-basis:100%}
   .unitMetrics span {gap:2px}
 }
-@media(max-width:1450px){
+@media(max-width:1080px){
   #story:has(#fieldStats:not([hidden])) #march {display:none}
 }
 @media(max-width:960px){
@@ -1038,4 +1041,10 @@ body:has(#speech:not([hidden])) #developerStats{display:none}
   body:has(:is(#fieldStats,#groupPanel,#build):not([hidden])) #developerStats {
     top:58px!important;transform:none!important;max-height:calc(100vh - 265px)!important
   }
+}
+
+.fieldPortrait {flex:none;object-fit:cover;object-position:center top}
+#fieldStats:has(.fieldPortrait) .unitMetrics {grid-template-columns:1fr}
+@media(max-width:420px){
+  #fieldStats .fieldPortrait {width:55px;height:60px}
 }
